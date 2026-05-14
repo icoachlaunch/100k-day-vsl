@@ -1,0 +1,1042 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>The $100K Day Formula™ — VSL Presentation · Coach Launch</title>
+<link rel="icon" type="image/png" href="./assets/logo-icon.png" />
+<link rel="stylesheet" href="./colors_and_type.css" />
+<style>
+  html, body { margin: 0; padding: 0; background: #000; }
+  deck-stage { background: #000; }
+  deck-stage > section {
+    width: 1920px; height: 1080px;
+    background: var(--dark); color: var(--white);
+    position: relative; overflow: hidden;
+    font-family: var(--font-display);
+  }
+  deck-stage > section::before {
+    content: ''; position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(219,0,99,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(219,0,99,0.03) 1px, transparent 1px);
+    background-size: 80px 80px; pointer-events: none;
+  }
+  deck-stage > section > * { position: relative; z-index: 1; }
+
+  /* ── SHARED CHROME ─────────────────────────────────────── */
+  .sp { padding: 88px 120px; height: 100%; box-sizing: border-box; display: flex; flex-direction: column; }
+  .logo { position: absolute; top: 52px; right: 96px; height: 42px; z-index: 2; opacity: 0.82; }
+  .pbar {
+    position: absolute; bottom: 52px; left: 120px; right: 120px;
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 17px; font-weight: 700; letter-spacing: 0.18em;
+    text-transform: uppercase; color: var(--grey); z-index: 2;
+  }
+  .pbar .cm { color: var(--crimson); }
+  .ey {
+    font-size: 20px; font-weight: 700; letter-spacing: 0.32em;
+    text-transform: uppercase; color: var(--crimson);
+    display: inline-flex; align-items: center; gap: 16px;
+  }
+  .ey::before { content: ''; width: 56px; height: 3px; background: var(--crimson); }
+  .ey.bare::before { display: none; }
+  .h1 { font-size: 128px; font-weight: 900; line-height: 1.0; letter-spacing: -0.02em; text-transform: uppercase; margin: 0; }
+  .h2 { font-size: 92px; font-weight: 900; line-height: 1.05; letter-spacing: -0.02em; text-transform: uppercase; margin: 0; }
+  .h3 { font-size: 64px; font-weight: 900; line-height: 1.1; letter-spacing: -0.01em; text-transform: uppercase; margin: 0; }
+  .sub { font-size: 30px; line-height: 1.5; color: var(--light-grey); font-weight: 500; }
+  .cr { color: var(--crimson); }
+  .dbar { width: 88px; height: 5px; background: var(--crimson); margin: 28px 0; }
+
+  /* ── COVER ──────────────────────────────────────────────── */
+  .cover-content { flex: 1; display: flex; flex-direction: column; justify-content: center; max-width: 1380px; }
+  .cover-pill { font-size: 22px; font-weight: 700; letter-spacing: 0.4em; text-transform: uppercase; color: var(--crimson); margin-bottom: 36px; }
+  .cover h1 { font-size: 148px; font-weight: 900; line-height: 0.95; letter-spacing: -0.03em; text-transform: uppercase; margin: 0 0 32px; }
+  .cover-sub { font-size: 30px; max-width: 1260px; line-height: 1.5; color: var(--off-white); font-weight: 500; }
+  .formula-bg {
+    position: absolute; bottom: 80px; right: 80px; width: 660px;
+    opacity: 0.11; background: var(--dark-3); border: 1px solid var(--dark-4);
+    padding: 32px; border-radius: 4px;
+  }
+  .fb-ph { font-size: 13px; font-weight: 700; letter-spacing: 0.28em; text-transform: uppercase; color: var(--crimson); margin-bottom: 10px; }
+  .fb-steps { display: flex; gap: 12px; margin-bottom: 20px; }
+  .fb-step { font-size: 16px; font-weight: 900; text-transform: uppercase; padding: 6px 14px; background: var(--dark-4); border-radius: 2px; }
+
+  /* ── REFRAME / WARNING ──────────────────────────────────── */
+  .reframe .warn-pill {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: rgba(219,0,99,0.1); border: 1px solid rgba(219,0,99,0.3);
+    color: var(--crimson); font-size: 20px; font-weight: 900; letter-spacing: 0.28em;
+    text-transform: uppercase; padding: 12px 28px; border-radius: 4px; margin-bottom: 36px;
+  }
+  .reframe .main-h { font-size: 78px; font-weight: 900; line-height: 1.0; letter-spacing: -0.02em; text-transform: uppercase; max-width: 1400px; margin: 0 0 28px; }
+  .reframe .main-sub { font-size: 28px; color: var(--light-grey); line-height: 1.5; max-width: 1200px; margin-bottom: 44px; }
+  .split { display: grid; grid-template-columns: 1fr 4px 1fr; flex: 1; align-items: stretch; }
+  .split-col { padding: 36px 48px; display: flex; flex-direction: column; gap: 18px; }
+  .split-col.old { background: var(--dark-2); border: 1px solid var(--dark-4); opacity: 0.72; border-radius: 4px 0 0 4px; }
+  .split-col.nw { background: var(--dark-3); border: 1px solid var(--dark-4); border-left: 4px solid var(--crimson); border-radius: 0 4px 4px 0; }
+  .split-label { font-size: 18px; font-weight: 700; letter-spacing: 0.28em; text-transform: uppercase; margin-bottom: 6px; }
+  .split-col.old .split-label { color: var(--grey); }
+  .split-col.nw .split-label { color: var(--crimson); }
+  .split-title { font-size: 34px; font-weight: 900; text-transform: uppercase; letter-spacing: -0.01em; margin-bottom: 20px; }
+  .split-item { font-size: 21px; color: var(--light-grey); line-height: 1.5; padding-left: 28px; position: relative; }
+  .split-col.old .split-item::before { content: '×'; position: absolute; left: 0; color: var(--grey); font-weight: 900; }
+  .split-col.nw .split-item::before { content: '→'; position: absolute; left: 0; color: var(--crimson); font-weight: 900; }
+  .split-div { background: var(--crimson); }
+
+  /* ── PROBLEM SLIDES ─────────────────────────────────────── */
+  .prob3 .grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 28px; margin-top: 52px; flex: 1; }
+  .pc { background: var(--dark-2); border: 1px solid var(--dark-4); border-left: 6px solid var(--crimson); padding: 44px 40px; border-radius: 0 4px 4px 0; display: flex; flex-direction: column; gap: 20px; }
+  .pc-num { font-size: 20px; font-weight: 700; letter-spacing: 0.3em; text-transform: uppercase; color: var(--crimson); }
+  .pc-title { font-size: 52px; font-weight: 900; line-height: 1.05; text-transform: uppercase; letter-spacing: -0.01em; }
+  .pc-body { font-size: 23px; line-height: 1.6; color: var(--light-grey); }
+  .prob-spot .spot-inner { display: flex; flex-direction: column; justify-content: center; height: 100%; max-width: 1400px; }
+  .prob-spot .sp-ey { font-size: 22px; font-weight: 700; letter-spacing: 0.4em; text-transform: uppercase; color: var(--crimson); margin-bottom: 28px; }
+  .prob-spot .sp-h { font-size: 116px; font-weight: 900; line-height: 0.95; letter-spacing: -0.03em; text-transform: uppercase; margin-bottom: 32px; }
+  .prob-spot .sp-sub { font-size: 32px; font-weight: 500; color: var(--light-grey); line-height: 1.45; border-left: 6px solid var(--crimson); padding-left: 40px; }
+
+  /* ── AHA / TRUTH BOMB ───────────────────────────────────── */
+  .aha { justify-content: center; align-items: center; text-align: center; }
+  .aha .tb-inner { max-width: 1580px; }
+  .aha .tb-pill { font-size: 22px; font-weight: 900; letter-spacing: 0.36em; text-transform: uppercase; color: var(--crimson); background: rgba(219,0,99,0.1); border: 1px solid rgba(219,0,99,0.3); display: inline-block; padding: 12px 32px; border-radius: 4px; margin-bottom: 48px; }
+  .aha .tb-h { font-size: 84px; font-weight: 900; line-height: 1.02; letter-spacing: -0.02em; text-transform: uppercase; margin-bottom: 40px; }
+  .aha .tb-sub { font-size: 36px; font-weight: 500; color: var(--light-grey); line-height: 1.45; max-width: 1380px; margin: 0 auto; }
+
+  /* ── STORY ──────────────────────────────────────────────── */
+  .story .story-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; flex: 1; align-items: start; margin-top: 40px; }
+  .story .story-h { font-size: 96px; font-weight: 900; line-height: 0.95; letter-spacing: -0.02em; text-transform: uppercase; margin-bottom: 28px; }
+  .story .story-tagline { font-size: 26px; color: var(--light-grey); font-style: italic; line-height: 1.5; }
+  .beat { background: var(--dark-2); border: 1px solid var(--dark-4); border-left: 6px solid var(--crimson); padding: 24px 32px; border-radius: 0 4px 4px 0; margin-bottom: 18px; }
+  .beat-lbl { font-size: 15px; font-weight: 700; letter-spacing: 0.28em; text-transform: uppercase; color: var(--crimson); margin-bottom: 8px; }
+  .beat-txt { font-size: 21px; line-height: 1.55; color: var(--light-grey); }
+  .stat-hl { background: var(--dark-3); border: 1px solid var(--dark-4); padding: 32px 40px; border-radius: 4px; margin-top: 16px; }
+  .stat-hl .sh-lbl { font-size: 16px; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; color: var(--grey); margin-bottom: 10px; }
+  .stat-hl .sh-val { font-size: 68px; font-weight: 900; letter-spacing: -0.03em; color: var(--crimson); line-height: 1; }
+
+  /* ── CREDENTIALS ────────────────────────────────────────── */
+  .creds .creds-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; flex: 1; align-items: center; margin-top: 36px; }
+  .creds .creds-h { font-size: 84px; font-weight: 900; line-height: 0.98; letter-spacing: -0.02em; text-transform: uppercase; margin-bottom: 20px; }
+  .creds .creds-sub { font-size: 26px; color: var(--light-grey); line-height: 1.5; margin-bottom: 36px; }
+  .cred-item { display: flex; gap: 22px; align-items: flex-start; background: var(--dark-2); border: 1px solid var(--dark-4); padding: 22px 28px; border-radius: 4px; margin-bottom: 16px; }
+  .cred-mark { font-size: 26px; color: var(--crimson); font-weight: 900; flex-shrink: 0; line-height: 1.2; }
+  .cred-txt { font-size: 24px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.01em; line-height: 1.3; }
+  .photo-box { background: var(--dark-2); border: 1px solid var(--dark-4); border-left: 4px solid var(--crimson); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; border-radius: 0 4px 4px 0; }
+  .photo-box .pb-name { font-size: 28px; font-weight: 900; text-transform: uppercase; letter-spacing: -0.01em; }
+  .photo-box .pb-title { font-size: 18px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--crimson); }
+
+  /* ── TESTIMONIALS ───────────────────────────────────────── */
+  .testi-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 28px; margin-top: 48px; flex: 1; }
+  .tc { background: var(--dark-2); border: 1px solid var(--dark-4); padding: 44px 38px; border-radius: 4px; display: flex; flex-direction: column; }
+  .tc-qm { font-size: 88px; line-height: 0.6; color: var(--crimson); font-weight: 900; margin-bottom: 18px; }
+  .tc-result { font-size: 36px; font-weight: 900; line-height: 1.2; letter-spacing: -0.01em; margin-bottom: 28px; flex: 1; }
+  .tc-result .num { color: var(--crimson); }
+  .tc-name { font-size: 20px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; padding-top: 22px; border-top: 1px solid var(--dark-4); }
+  .tc-role { font-size: 17px; color: var(--muted); margin-top: 6px; }
+
+  /* ── MECHANISM GRID (full 4-col) ────────────────────────── */
+  .mech-full {
+    display: grid; grid-template-columns: 210px 1fr 1fr 1fr; gap: 2px;
+    background: var(--dark-4); border: 1px solid var(--dark-4);
+    border-radius: 4px; overflow: hidden; margin-top: 20px; flex: 1;
+  }
+  .mc { background: var(--dark-2); padding: 22px 26px; display: flex; flex-direction: column; gap: 8px; }
+  .mc.ph { background: var(--dark-3); border-left: 6px solid var(--crimson); }
+  .mc-ph-ey { font-size: 14px; font-weight: 700; letter-spacing: 0.3em; text-transform: uppercase; color: var(--crimson); }
+  .mc-ph-name { font-size: 26px; font-weight: 900; text-transform: uppercase; letter-spacing: -0.01em; line-height: 1.1; }
+  .mc-ph-tag { font-size: 13px; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase; color: var(--light-grey); margin-top: auto; }
+  .mc-st-num { font-size: 12px; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; color: var(--grey); }
+  .mc-st-name { font-size: 22px; font-weight: 900; text-transform: uppercase; letter-spacing: 0; line-height: 1.1; }
+  .mc-st-q { font-size: 14px; font-style: italic; color: var(--light-grey); line-height: 1.5; padding-top: 8px; border-top: 1px solid var(--dark-4); margin-top: auto; }
+
+  /* ── BENEFITS LIST ──────────────────────────────────────── */
+  .benefits .ben-inner { max-width: 1440px; flex: 1; display: flex; flex-direction: column; }
+  .benefits .ben-list { display: flex; flex-direction: column; gap: 22px; margin-top: 40px; flex: 1; }
+  .ben-item { display: flex; gap: 28px; align-items: center; background: var(--dark-2); border: 1px solid var(--dark-4); border-left: 6px solid var(--crimson); padding: 24px 36px; border-radius: 0 4px 4px 0; }
+  .ben-arr { font-size: 28px; color: var(--crimson); font-weight: 900; flex-shrink: 0; }
+  .ben-txt { font-size: 24px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.01em; line-height: 1.35; }
+
+  /* ── BLOCK 5 STEP CARDS ─────────────────────────────────── */
+  .step-card .sc-left { flex: 1; display: flex; flex-direction: column; justify-content: center; }
+  .step-card .sc-right { width: 520px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; overflow: hidden; }
+  .sc-phase { font-size: 17px; font-weight: 700; letter-spacing: 0.28em; text-transform: uppercase; color: var(--grey); margin-bottom: 16px; }
+  .sc-badge { display: inline-flex; align-items: center; gap: 16px; margin-bottom: 28px; }
+  .sc-badge .sc-num { font-size: 20px; font-weight: 700; letter-spacing: 0.36em; text-transform: uppercase; color: var(--crimson); }
+  .sc-badge::before { content: ''; width: 52px; height: 3px; background: var(--crimson); }
+  .sc-name { font-size: 108px; font-weight: 900; line-height: 0.95; letter-spacing: -0.03em; text-transform: uppercase; margin-bottom: 32px; }
+  .sc-sub { font-size: 27px; color: var(--light-grey); line-height: 1.55; max-width: 860px; }
+  .sc-bignum { font-size: 300px; font-weight: 900; line-height: 1; letter-spacing: -0.06em; color: var(--crimson); opacity: 0.15; }
+
+  /* ── CHAPTER / TRANSITION ───────────────────────────────── */
+  .chapter { background: var(--black); justify-content: center; }
+  .ch-num { font-size: 26px; font-weight: 700; letter-spacing: 0.4em; text-transform: uppercase; color: var(--crimson); margin-bottom: 32px; }
+  .chapter h2 { font-size: 136px; font-weight: 900; line-height: 0.95; letter-spacing: -0.02em; text-transform: uppercase; }
+  .chapter h2 .num { color: var(--crimson); }
+  .ch-sub { font-size: 30px; margin-top: 36px; max-width: 1440px; color: var(--light-grey); font-weight: 500; line-height: 1.45; }
+
+  /* ── FOUR COLUMNS ───────────────────────────────────────── */
+  .four-col .fc-grid { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 28px; margin-top: 48px; flex: 1; }
+  .fcc { background: var(--dark-2); border: 1px solid var(--dark-4); border-top: 4px solid var(--crimson); padding: 44px 36px; border-radius: 0 0 4px 4px; display: flex; flex-direction: column; gap: 16px; }
+  .fcc-tag { font-size: 15px; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; color: var(--crimson); }
+  .fcc-title { font-size: 34px; font-weight: 900; text-transform: uppercase; letter-spacing: -0.01em; }
+  .fcc-body { font-size: 21px; color: var(--light-grey); line-height: 1.6; flex: 1; }
+
+  /* ── VALUE STACK ────────────────────────────────────────── */
+  .vstack .vs-table { margin-top: 28px; border: 1px solid var(--dark-4); border-radius: 4px; overflow: hidden; flex: 1; }
+  .vsr { display: grid; grid-template-columns: 1fr auto; gap: 24px; align-items: center; padding: 18px 36px; border-bottom: 1px solid var(--dark-4); background: var(--dark-2); }
+  .vsr.feat { background: var(--dark-3); border-left: 6px solid var(--crimson); }
+  .vsr:last-of-type { border-bottom: none; }
+  .vsr-name { font-size: 21px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.02em; }
+  .vsr-sub { font-size: 15px; color: var(--light-grey); margin-top: 3px; }
+  .vsr-val { font-size: 28px; font-weight: 900; letter-spacing: -0.02em; white-space: nowrap; }
+  .vs-total { display: grid; grid-template-columns: 1fr auto; gap: 24px; align-items: baseline; padding: 24px 36px; background: var(--crimson); color: #fff; }
+  .vs-tlabel { font-size: 20px; font-weight: 800; letter-spacing: 0.18em; text-transform: uppercase; }
+  .vs-tval { font-size: 52px; font-weight: 900; letter-spacing: -0.02em; }
+
+  /* ── FAQ ────────────────────────────────────────────────── */
+  .faq .faq-list { display: flex; flex-direction: column; gap: 28px; margin-top: 40px; flex: 1; }
+  .faq-item { background: var(--dark-2); border: 1px solid var(--dark-4); padding: 32px 44px; border-radius: 4px; }
+  .faq-q { font-size: 26px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.01em; margin-bottom: 14px; display: flex; gap: 18px; }
+  .faq-qm { color: var(--crimson); flex-shrink: 0; }
+  .faq-a { font-size: 22px; color: var(--light-grey); line-height: 1.6; padding-left: 32px; border-left: 3px solid var(--dark-4); }
+
+  /* ── PRICING COMPARISON ─────────────────────────────────── */
+  .pricing .pr-compare { display: grid; grid-template-columns: 1fr 4px 1fr; flex: 1; align-items: stretch; margin-top: 40px; }
+  .prc { padding: 44px 48px; display: flex; flex-direction: column; gap: 18px; }
+  .prc.old { background: var(--dark-2); border: 1px solid var(--dark-4); border-radius: 4px 0 0 4px; opacity: 0.78; }
+  .prc.nw { background: var(--dark-3); border: 1px solid var(--dark-4); border-left: 4px solid var(--crimson); border-radius: 0 4px 4px 0; }
+  .prc-ey { font-size: 18px; font-weight: 700; letter-spacing: 0.3em; text-transform: uppercase; margin-bottom: 6px; }
+  .prc.old .prc-ey { color: var(--grey); }
+  .prc.nw .prc-ey { color: var(--crimson); }
+  .prc-title { font-size: 46px; font-weight: 900; text-transform: uppercase; letter-spacing: -0.01em; margin-bottom: 20px; }
+  .prc-item { font-size: 22px; color: var(--light-grey); padding-left: 30px; position: relative; line-height: 1.5; }
+  .prc.old .prc-item::before { content: '×'; position: absolute; left: 0; color: var(--grey); font-weight: 900; font-size: 24px; top: -1px; }
+  .prc.nw .prc-item::before { content: '→'; position: absolute; left: 0; color: var(--crimson); font-weight: 900; }
+  .prc-div { background: var(--crimson); }
+  .pricing .callout { text-align: center; margin-top: 28px; font-size: 24px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--light-grey); }
+  .pricing .callout span { color: var(--crimson); }
+
+  /* ── PRICE REVEAL ───────────────────────────────────────── */
+  .price-rev .pr-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; flex: 1; align-items: center; margin-top: 28px; }
+  .anchor-stack { display: flex; flex-direction: column; gap: 18px; }
+  .anch { font-size: 40px; font-weight: 700; color: var(--grey); text-decoration: line-through; letter-spacing: -0.01em; }
+  .anch .anch-lbl { font-size: 18px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); vertical-align: middle; margin-left: 12px; }
+  .final-price { background: var(--dark-3); border: 1px solid var(--dark-4); border-left: 6px solid var(--crimson); padding: 44px 52px; border-radius: 0 4px 4px 0; }
+  .fp-lbl { font-size: 20px; font-weight: 700; letter-spacing: 0.28em; text-transform: uppercase; color: var(--crimson); margin-bottom: 10px; }
+  .fp-price { font-size: 88px; font-weight: 900; letter-spacing: -0.04em; line-height: 1; margin-bottom: 10px; }
+  .fp-sub { font-size: 26px; color: var(--light-grey); margin-bottom: 28px; }
+  .fp-bonus { background: rgba(219,0,99,0.08); border: 1px solid rgba(219,0,99,0.28); padding: 14px 22px; border-radius: 4px; font-size: 19px; color: var(--off-white); line-height: 1.55; margin-bottom: 32px; }
+  .btn-hero { display: block; background: var(--crimson); color: #fff; font-size: 22px; font-weight: 900; letter-spacing: 0.18em; text-transform: uppercase; padding: 24px 44px; border-radius: 2px; text-align: center; margin-bottom: 14px; }
+  .btn-sec { display: block; background: transparent; color: var(--crimson); border: 1px solid var(--crimson); font-size: 19px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; padding: 20px 44px; border-radius: 2px; text-align: center; }
+
+  /* ── GUARANTEE ──────────────────────────────────────────── */
+  .guarantee .g-inner { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  .guarantee .g-h { font-size: 80px; font-weight: 900; letter-spacing: -0.02em; text-transform: uppercase; text-align: center; margin-bottom: 52px; }
+  .guarantee .g-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; width: 100%; max-width: 1480px; }
+  .gc { background: var(--dark-2); border: 1px solid var(--dark-4); border-top: 6px solid var(--crimson); padding: 48px 52px; border-radius: 0 0 4px 4px; }
+  .gc-badge { display: inline-block; font-size: 17px; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; color: var(--crimson); border: 1px solid rgba(219,0,99,0.3); padding: 8px 18px; border-radius: 4px; margin-bottom: 20px; }
+  .gc-title { font-size: 38px; font-weight: 900; text-transform: uppercase; letter-spacing: -0.01em; margin-bottom: 18px; }
+  .gc-text { font-size: 23px; color: var(--light-grey); line-height: 1.65; font-style: italic; }
+
+  /* ── BONUS STACK ────────────────────────────────────────── */
+  .bonus .b-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; flex: 1; margin-top: 44px; }
+  .bc { background: var(--dark-2); border: 1px solid var(--dark-4); border-left: 6px solid var(--crimson); padding: 48px 52px; border-radius: 0 4px 4px 0; display: flex; flex-direction: column; }
+  .bc-lbl { font-size: 15px; font-weight: 700; letter-spacing: 0.28em; text-transform: uppercase; color: var(--crimson); margin-bottom: 14px; }
+  .bc-title { font-size: 46px; font-weight: 900; text-transform: uppercase; letter-spacing: -0.02em; margin-bottom: 18px; line-height: 1.05; }
+  .bc-desc { font-size: 23px; color: var(--light-grey); line-height: 1.6; flex: 1; }
+  .bc-val { font-size: 40px; font-weight: 900; color: var(--crimson); letter-spacing: -0.02em; margin-top: 24px; }
+  .bonus .b-total { text-align: center; margin-top: 32px; font-size: 26px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--light-grey); }
+  .bonus .b-total em { color: var(--crimson); font-size: 38px; font-weight: 900; font-style: normal; }
+  .bonus .b-cta { display: block; background: var(--crimson); color: #fff; font-size: 22px; font-weight: 900; letter-spacing: 0.18em; text-transform: uppercase; padding: 22px 52px; border-radius: 2px; text-align: center; margin: 24px auto 0; max-width: 860px; }
+
+  /* ── WINS MATRIX ────────────────────────────────────────── */
+  .wins .wm-table { margin-top: 40px; border: 1px solid var(--dark-4); border-radius: 4px; overflow: hidden; flex: 1; }
+  .wm-hr { display: grid; grid-template-columns: 200px 1fr 1fr 1fr; background: var(--dark-3); border-bottom: 1px solid var(--dark-4); }
+  .wm-row { display: grid; grid-template-columns: 200px 1fr 1fr 1fr; border-bottom: 1px solid var(--dark-4); }
+  .wm-row:last-child { border-bottom: none; }
+  .wmc { padding: 26px 32px; font-size: 21px; border-right: 1px solid var(--dark-4); line-height: 1.4; }
+  .wmc:last-child { border-right: none; }
+  .wm-hr .wmc { font-size: 17px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; }
+  .wm-hr .wmc:nth-child(1) { color: var(--grey); }
+  .wm-hr .wmc:nth-child(2) { color: var(--light-grey); }
+  .wm-hr .wmc:nth-child(3) { color: var(--crimson); }
+  .wm-hr .wmc:nth-child(4) { color: var(--crimson); }
+  .wm-row .wmc:nth-child(1) { font-weight: 900; font-size: 18px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--grey); }
+  .wm-row .wmc:nth-child(2) { color: var(--muted); }
+  .wm-row .wmc:nth-child(3) { background: rgba(219,0,99,0.04); color: var(--off-white); font-weight: 600; }
+  .wm-row .wmc:nth-child(4) { background: rgba(219,0,99,0.09); color: var(--white); font-weight: 700; }
+
+  /* ── FORK IN THE ROAD ───────────────────────────────────── */
+  .fork .fork-inner { display: grid; grid-template-columns: 1fr 4px 1fr; flex: 1; align-items: stretch; margin-top: 40px; }
+  .fk { padding: 44px 56px; display: flex; flex-direction: column; }
+  .fk.fk-old { background: var(--dark-2); border: 1px solid var(--dark-4); border-radius: 4px 0 0 4px; opacity: 0.72; }
+  .fk.fk-new { background: var(--dark-3); border: 1px solid var(--dark-4); border-left: 6px solid var(--crimson); border-radius: 0 4px 4px 0; }
+  .fk-ey { font-size: 18px; font-weight: 700; letter-spacing: 0.3em; text-transform: uppercase; margin-bottom: 14px; }
+  .fk-old .fk-ey { color: var(--grey); }
+  .fk-new .fk-ey { color: var(--crimson); }
+  .fk-title { font-size: 50px; font-weight: 900; text-transform: uppercase; letter-spacing: -0.01em; margin-bottom: 32px; }
+  .fk-items { display: flex; flex-direction: column; gap: 18px; }
+  .fk-item { font-size: 23px; color: var(--light-grey); padding-left: 32px; position: relative; line-height: 1.5; }
+  .fk-old .fk-item::before { content: '×'; position: absolute; left: 0; color: var(--grey); font-weight: 900; font-size: 24px; top: -1px; }
+  .fk-new .fk-item::before { content: '→'; position: absolute; left: 0; color: var(--crimson); font-weight: 900; }
+  .fk-div { background: var(--crimson); }
+
+  /* ── FINAL CTA ──────────────────────────────────────────── */
+  .final-cta { text-align: center; justify-content: center; align-items: center; }
+  .fcta-pill { font-size: 20px; font-weight: 900; letter-spacing: 0.36em; text-transform: uppercase; color: var(--crimson); background: rgba(219,0,99,0.1); border: 1px solid rgba(219,0,99,0.3); display: inline-block; padding: 12px 32px; border-radius: 4px; margin-bottom: 32px; }
+  .fcta-h { font-size: 82px; font-weight: 900; line-height: 0.98; letter-spacing: -0.02em; text-transform: uppercase; max-width: 1480px; margin: 0 auto 32px; }
+  .urgency-row { display: flex; gap: 36px; justify-content: center; margin: 32px 0; }
+  .urg { background: var(--dark-2); border: 1px solid var(--dark-4); padding: 18px 32px; border-radius: 4px; }
+  .urg-lbl { font-size: 13px; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; color: var(--grey); margin-bottom: 6px; }
+  .urg-val { font-size: 26px; font-weight: 900; color: var(--crimson); letter-spacing: -0.01em; }
+  .fcta-btns { display: flex; gap: 20px; justify-content: center; margin-top: 12px; }
+  .fcta-hero { background: var(--crimson); color: #fff; font-size: 24px; font-weight: 900; letter-spacing: 0.16em; text-transform: uppercase; padding: 26px 52px; border-radius: 2px; }
+  .fcta-sec { background: transparent; color: var(--light-grey); border: 1px solid var(--dark-4); font-size: 20px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; padding: 26px 44px; border-radius: 2px; }
+  .fcta-meta { font-size: 17px; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; color: var(--muted); margin-top: 22px; }
+
+  /* ── HERO STAT ──────────────────────────────────────────── */
+  .hstat { justify-content: center; align-items: center; text-align: center; }
+  .hstat .big-num { font-size: 340px; font-weight: 900; line-height: 0.9; letter-spacing: -0.04em; color: var(--crimson); }
+  .hstat .hstat-sub { font-size: 52px; font-weight: 900; line-height: 1.1; text-transform: uppercase; letter-spacing: -0.01em; margin-top: 28px; max-width: 1400px; }
+  .hstat .hstat-ctx { font-size: 27px; color: var(--light-grey); margin-top: 24px; max-width: 1100px; line-height: 1.55; font-weight: 500; }
+</style>
+</head>
+<body>
+<deck-stage>
+
+  <!-- ═══════════════════════════════════════════════════════
+       SLIDE 1 — 1.1 PROMISE / COVER
+       ═══════════════════════════════════════════════════════ -->
+  <section data-screen-label="01 Cover">
+    <img class="logo" src="./assets/logo-light.png" alt="Coach Launch" />
+    <div class="sp">
+      <div class="cover-content">
+        <div class="cover-pill">Path A · Direct Enrollment · 12–18 Min</div>
+        <h1 class="cover">The $100K Day<br/><span class="cr">Formula™</span></h1>
+        <p class="cover-sub">How coaches and experts charging $3K+ can run a $100K day masterclass and close 5–8 new clients every 28 days — without one-on-one selling or events that don't convert.</p>
+      </div>
+    </div>
+    <div class="formula-bg">
+      <div class="fb-ph">Phase 01 · Offer Engine</div>
+      <div class="fb-steps"><span class="fb-step">$Million Story</span><span class="fb-step">Magic Formula</span><span class="fb-step">7X Red Diamonds</span></div>
+      <div class="fb-ph">Phase 02 · Money Engine</div>
+      <div class="fb-steps"><span class="fb-step">Sniper Close</span><span class="fb-step">Cash Flow Engine</span><span class="fb-step">Genie X</span></div>
+      <div class="fb-ph">Phase 03 · Growth Engine</div>
+      <div class="fb-steps"><span class="fb-step">Goliath Content</span><span class="fb-step">Pixie Dust Social</span><span class="fb-step">Dragon Fire Ads</span></div>
+    </div>
+    <div class="pbar"><span>Matthew · Coach Launch</span><span><span class="cm">●</span> Slide 01 of 33</span></div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════
+       SLIDE 2 — 1.2 THE REFRAME (THREAT MODE)
+       ═══════════════════════════════════════════════════════ -->
+  <section data-screen-label="02 The Reframe">
+    <img class="logo" src="./assets/logo-light.png" alt="Coach Launch" />
+    <div class="sp reframe">
+      <div class="warn-pill">WARNING</div>
+      <h2 class="main-h">The Way Coaches Sell High-Ticket<br/><span class="cr">Has Changed Forever</span></h2>
+      <p class="main-sub">Coaches still grinding through free sales calls and webinars that don't convert are losing ground to a new model — and most won't realise it until it's too late.</p>
+      <div class="split">
+        <div class="split-col old">
+          <div class="split-label">The Old Model</div>
+          <div class="split-title">VSLs to a Calendar</div>
+          <div class="split-item">Free discovery calls. Repeat the same pitch all day.</div>
+          <div class="split-item">Webinars converting at 2–5% — now lucky to hit 0.5%.</div>
+          <div class="split-item">Grinding through objections. Chasing no-shows.</div>
+          <div class="split-item">More hours in. Same unpredictable revenue out.</div>
+        </div>
+        <div class="split-div"></div>
+        <div class="split-col nw">
+          <div class="split-label">The New Model</div>
+          <div class="split-title">One-to-Many on Repeat</div>
+          <div class="split-item">One virtual stage. Close 5–8 clients in one session.</div>
+          <div class="split-item">11.5× higher conversion than one-on-one selling.</div>
+          <div class="split-item">Self-liquidating funnel. Profitable before you go live.</div>
+          <div class="split-item">A system that runs — not a grind that never ends.</div>
+        </div>
+      </div>
+    </div>
+    <div class="pbar"><span>The $100K Day Formula™</span><span><span class="cm">●</span> Slide 02 of 33</span></div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════
+       SLIDE 3 — 2.1 PROBLEMS FRAMING
+       ═══════════════════════════════════════════════════════ -->
+  <section data-screen-label="03 Problems Framing">
+    <img class="logo" src="./assets/logo-light.png" alt="Coach Launch" />
+    <div class="sp prob3">
+      <div class="ey">Three obstacles</div>
+      <h2 class="h2" style="margin-top: 28px; max-width: 1500px;">Why coaches charging $3K+<br/><span class="cr">can't close 5–8 clients every 28 days.</span></h2>
+      <p class="sub" style="margin-top: 16px;">It's not what you think — and it's not your fault.</p>
+      <div class="grid3">
+        <div class="pc"><div class="pc-num">Obstacle 01</div><div class="pc-title">The Offer Problem</div><div class="pc-body">Everyone in your market sounds the same. Same promises. Same price points. Same positioning. You're invisible — and competing on price instead of value.</div></div>
+        <div class="pc"><div class="pc-num">Obstacle 02</div><div class="pc-title">The Money Problem</div><div class="pc-body">The funnel isn't converting before you go live. The close falls flat on the day. The follow-up disappears after. Three separate revenue leaks at every event.</div></div>
+        <div class="pc"><div class="pc-num">Obstacle 03</div><div class="pc-title">The Empty Room Problem</div><div class="pc-body">Wrong people keep showing up. Freebie seekers. Tyre kickers. One event works, the next three don't. Every event starts from scratch.</div></div>
+      </div>
+    </div>
+    <div class="pbar"><span>The $100K Day Formula™</span><span><span class="cm">●</span> Slide 03 of 33</span></div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════
+       SLIDE 4 — 2.2 PROBLEM #1: THE OFFER PROBLEM
+       ═══════════════════════════════════════════════════════ -->
+  <section data-screen-label="04 Problem 1 Offer">
+    <img class="logo" src="./assets/logo-light.png" alt="Coach Launch" />
+    <div class="sp prob-spot">
+      <div class="spot-inner">
+        <div class="sp-ey">Problem One</div>
+        <div class="sp-h">The Offer<br/><span class="cr">Problem</span></div>
+        <p class="sp-sub">You're good at what you do — but your offer was never built to communicate that in a virtual room. You undercharge, over-deliver, and throw in more bonuses hoping it tips them over the line. It works sometimes. But it leaves you exhausted, underpaid, and invisible.</p>
+      </div>
+    </div>
+    <div class="pbar"><span>The $100K Day Formula™</span><span><span class="cm">●</span> Slide 04 of 33</span></div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════
+       SLIDE 5 — 2.3 PROBLEM #2: THE MONEY PROBLEM
+       ═══════════════════════════════════════════════════════ -->
+  <section data-screen-label="05 Problem 2 Money">
+    <img class="logo" src="./assets/logo-light.png" alt="Coach Launch" />
+    <div class="sp prob-spot">
+      <div class="spot-inner">
+        <div class="sp-ey">Problem Two</div>
+        <div class="sp-h">The Money<br/><span class="cr">Problem</span></div>
+        <p class="sp-sub">It's not just the close that's broken. It's the whole chain — before, during, and after the event. Most coaches try to fix just the close — and ignore the other two leaks. Until all three are plugged, revenue stays unpredictable.</p>
+      </div>
+    </div>
+    <div class="pbar"><span>The $100K Day Formula™</span><span><span class="cm">●</span> Slide 05 of 33</span></div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════
+       SLIDE 6 — 2.4 PROBLEM #3: THE EMPTY ROOM PROBLEM
+       ═══════════════════════════════════════════════════════ -->
+  <section data-screen-label="06 Problem 3 Empty Room">
+    <img class="logo" src="./assets/logo-light.png" alt="Coach Launch" />
+    <div class="sp prob-spot">
+      <div class="spot-inner">
+        <div class="sp-ey">Problem Three</div>
+        <div class="sp-h">The Empty<br/><span class="cr">Room Problem</span></div>
+        <p class="sp-sub">You're attracting freebie seekers and tyre kickers — not premium buyers. You tweak the funnel, rewrite the ads, try a different hook. None of it sticks — because the audience was broken from the start.</p>
+      </div>
+    </div>
+    <div class="pbar"><span>The $100K Day Formula™</span><span><span class="cm">●</span> Slide 06 of 33</span></div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════
+       SLIDE 7 — 2.5 ROOT CAUSE / AHA MOMENT
+       ═══════════════════════════════════════════════════════ -->
+  <section data-screen-label="07 Root Cause AHA">
+    <img class="logo" src="./assets/logo-light.png" alt="Coach Launch" />
+    <div class="sp aha">
+      <div class="tb-inner">
+        <div class="tb-pill">The Truth</div>
+        <h2 class="tb-h">You don't have an offer problem.<br/>A money problem. An audience problem.<br/><span class="cr">You have a system problem.</span></h2>
+        <p class="tb-sub">You've never had a complete roadmap — just tactics that were never designed to work together. The problem isn't effort. The problem is you've never had a complete system. Until now.</p>
+      </div>
+    </div>
+    <div class="pbar"><span>The $100K Day Formula™</span><span><span class="cm">●</span> Slide 07 of 33</span></div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════
+       SLIDE 8 — 3.1 HERO'S JOURNEY
+       ═══════════════════════════════════════════════════════ -->
+  <section data-screen-label="08 Hero's Journey">
+    <img class="logo" src="./assets/logo-light.png" alt="Coach Launch" />
+    <div class="sp story">
+      <div class="ey bare" style="margin-bottom: 8px;">My Story</div>
+      <p class="sub" style="margin-bottom: 0; font-style: italic; max-width: 900px;">And it has nothing to do with being a "natural" at sales.</p>
+      <div class="story-grid">
+        <div>
+          <div class="beat"><div class="beat-lbl">Stuck State</div><div class="beat-txt">$24.6 million in total revenue. A business most people would kill for. Inside, I was drowning. VSLs to a calendar. Free sales call after free sales call. Burnout wasn't coming — it had already arrived.</div></div>
+          <div class="beat"><div class="beat-lbl">The Encounter</div><div class="beat-txt">I ran an experiment. A small event at a beachfront hotel. Nothing fancy. No big budget. Just me, a room, and a message I'd been refining for years.</div></div>
+          <div class="beat"><div class="beat-lbl">The Skepticism</div><div class="beat-txt">I genuinely didn't think anyone would show up. 74 registered. 27 walked through the door. I'd spent $1,002 on ads.</div></div>
+        </div>
+        <div>
+          <div class="beat"><div class="beat-lbl">The Cliffhanger</div><div class="beat-txt">What happened in that room over the next 2.5 hours changed everything. I realised there was a completely different way to build a coaching business — one I'd never seen anyone teach properly.</div></div>
+          <div class="stat-hl"><div class="sh-lbl">That afternoon</div><div class="sh-val">$317,000</div><div style="font-size: 22px; color: var(--light-grey); margin-top: 8px;">Closed in 2.5 hours · $1,002 in ads</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="pbar"><span>The $100K Day Formula™</span><span><span class="cm">●</span> Slide 08 of 33</span></div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════
+       SLIDE 9 — 3.2 CREDENTIALS
+       ═══════════════════════════════════════════════════════ -->
+  <section data-screen-label="09 Credentials">
+    <img class="logo" src="./assets/logo-light.png" alt="Coach Launch" />
+    <div class="sp creds">
+      <div class="creds-grid">
+        <div>
+          <h2 class="creds-h">The $100K Day<br/><span class="cr">Architect</span></h2>
+          <p class="creds-sub">Helping coaches and experts charging $3K+ build a masterclass system that closes 5–8 clients every 28 days — without one-on-one selling.</p>
+          <div class="cred-item"><div class="cred-mark">→</div><div class="cred-txt">$317K closed in 2.5 hours from a $1,002 ad spend</div></div>
+          <div class="cred-item"><div class="cred-mark">→</div><div class="cred-txt">$420K personally invested in mastering high-ticket sales and live events</div></div>
+          <div class="cred-item"><div class="cred-mark">→</div><div class="cred-txt">$340K spent in trial and error — so you don't have to repeat my mistakes</div></div>
+        </div>
+        <div class="photo-box">
+          <div style="width: 200px; height: 200px; background: var(--dark-4); border-radius: 50%; border: 3px solid var(--crimson); display: flex; align-items: center; justify-content: center;">
+            <img src="./assets/logo-icon.png" style="width: 96px; opacity: 0.6;" alt="" />
+          </div>
+          <div class="pb-name">Matthew</div>
+          <div class="pb-title">Coach Launch</div>
+        </div>
+      </div>
+    </div>
+    <div class="pbar"><span>The $100K Day Formula™</span><span><span class="cm">●</span> Slide 09 of 33</span></div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════
+       SLIDE 10 — 3.3 CLIENT TESTIMONIALS
+       ═══════════════════════════════════════════════════════ -->
+  <section data-screen-label="10 Testimonials">
+    <img class="logo" src="./assets/logo-light.png" alt="Coach Launch" />
+    <div class="sp">
+      <div class="ey">Client Proof</div>
+      <h2 class="h2" style="margin-top: 28px;">You're in good company. <span class="cr">These aren't outliers.</span></h2>
+      <div class="testi-grid">
+        <div class="tc"><div class="tc-qm">"</div><div class="tc-result"><span class="num">$75K</span> from 10 people + <span class="num">$144K</span> in upsells — from a single event.</div><div class="tc-name">Melanie Warner</div><div class="tc-role">Helps people make money from books</div></div>
+        <div class="tc"><div class="tc-qm">"</div><div class="tc-result"><span class="num">$28,000</span> closed in 7 weeks — projecting <span class="num">$680K</span> by year end.</div><div class="tc-name">Vincent Holthouse</div><div class="tc-role">Helps real estate investors with cashflow properties</div></div>
+        <div class="tc"><div class="tc-qm">"</div><div class="tc-result"><span class="num">$25K</span> in 8 weeks — while still validating the offer.</div><div class="tc-name">Guy Bouchard</div><div class="tc-role">Helps real estate investors with multifamily apartments</div></div>
+      </div>
+    </div>
+    <div class="pbar"><span>The $100K Day Formula™</span><span><span class="cm">●</span> Slide 10 of 33</span></div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════
+       SLIDE 11 — 4.1 MECHANISM REVEAL
+       ═══════════════════════════════════════════════════════ -->
+  <section data-screen-label="11 Mechanism Reveal">
+    <img class="logo" src="./assets/logo-light.png" alt="Coach Launch" />
+    <div class="sp">
+      <div class="ey">The Breakthrough</div>
+      <h2 class="h2" style="margin-top: 20px;">The $100K Day Formula™ — <span class="cr">The complete system.</span></h2>
+      <div class="mech-full">
+        <div class="mc ph"><div class="mc-ph-ey">Phase 01</div><div class="mc-ph-name">Offer Engine</div><div class="mc-ph-tag">Red Diamond Offers</div></div>
+        <div class="mc"><div class="mc-st-num">Step 01</div><div class="mc-st-name">$Million Story</div><div class="mc-st-q">A one-line message so magnetic your ideal client stops and says "that's me."</div></div>
+        <div class="mc"><div class="mc-st-num">Step 02</div><div class="mc-st-name">Magic Formula</div><div class="mc-st-q">A signature system that makes you irreplaceable and every competitor irrelevant.</div></div>
+        <div class="mc"><div class="mc-st-num">Step 03</div><div class="mc-st-name">7X Red Diamonds</div><div class="mc-st-q">Offers engineered across 7 layers of desirability so the only logical answer is YES.</div></div>
+        <div class="mc ph"><div class="mc-ph-ey">Phase 02</div><div class="mc-ph-name">Money Engine</div><div class="mc-ph-tag">Money Magnet Events</div></div>
+        <div class="mc"><div class="mc-st-num">Step 04</div><div class="mc-st-name">Sniper Close</div><div class="mc-st-q">A closing sequence so precisely engineered your audience closes themselves.</div></div>
+        <div class="mc"><div class="mc-st-num">Step 05</div><div class="mc-st-name">Cash Flow Engine</div><div class="mc-st-q">Event registrations turned into instant cashflow before the event starts.</div></div>
+        <div class="mc"><div class="mc-st-num">Step 06</div><div class="mc-st-name">Genie X Converter</div><div class="mc-st-q">Show-up, follow-up, nurture — automation that closes while you sleep.</div></div>
+        <div class="mc ph"><div class="mc-ph-ey">Phase 03</div><div class="mc-ph-name">Growth Engine</div><div class="mc-ph-tag">Enchanted Flywheel</div></div>
+        <div class="mc"><div class="mc-st-num">Step 07</div><div class="mc-st-name">Goliath Content</div><div class="mc-st-q">An AI-powered content flywheel producing emails, social, scripts, and ads at scale.</div></div>
+        <div class="mc"><div class="mc-st-num">Step 08</div><div class="mc-st-name">Pixie Dust Social</div><div class="mc-st-q">100X your circle of influence. A rapidly growing audience of premium buyers.</div></div>
+        <div class="mc"><div class="mc-st-num">Step 09</div><div class="mc-st-name">Dragon Fire Ads</div><div class="mc-st-q">A lean, self-liquidating ad machine filling every event with premium buyers.</div></div>
+      </div>
+    </div>
+    <div class="pbar"><span>The $100K Day Formula™</span><span><span class="cm">●</span> Slide 11 of 33</span></div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════
+       SLIDE 12 — 4.2 WHY YOU NEED THIS
+       ═══════════════════════════════════════════════════════ -->
+  <section data-screen-label="12 Why You Need This">
+    <img class="logo" src="./assets/logo-light.png" alt="Coach Launch" />
+    <div class="sp benefits">
+      <div class="ey">The Payoff</div>
+      <h2 class="h2" style="margin-top: 24px;">Why you need this. <span class="cr">All three problems. At the root. At once.</span></h2>
+      <div class="ben-inner">
+        <div class="ben-list">
+          <div class="ben-item"><div class="ben-arr">→</div><div class="ben-txt">Engineer an offer so irresistible your room closes themselves — without dropping your price or bonus stacking</div></div>
+          <div class="ben-item"><div class="ben-arr">→</div><div class="ben-txt">Activate revenue before, during, and after every event — so no lead ever falls through the cracks again</div></div>
+          <div class="ben-item"><div class="ben-arr">→</div><div class="ben-txt">Build the flywheel that fills your room with premium buyers on repeat — every 28 days, not just once</div></div>
+          <div class="ben-item"><div class="ben-arr">→</div><div class="ben-txt">Close 5–8 high-ticket clients from a virtual stage — no sales calls, no chasing, no awkward silence</div></div>
+          <div class="ben-item"><div class="ben-arr">→</div><div class="ben-txt">Run the whole system in 112 days — from foundations to your first $100K day</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="pbar"><span>The $100K Day Formula™</span><span><span class="cm">●</span> Slide 12 of 33</span></div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════
+       SLIDE 13 — 5.1 SYSTEM OVERVIEW
+       ═══════════════════════════════════════════════════════ -->
+  <section data-screen-label="13 System Overview">
+    <img class="logo" src="./assets/logo-light.png" alt="Coach Launch" />
+    <div class="sp">
+      <div class="ey">The Complete System</div>
+      <h2 class="h2" style="margin-top: 20px;">9 steps. One system. <span class="cr">Your $100K day on repeat.</span></h2>
+      <div class="mech-full">
+        <div class="mc ph"><div class="mc-ph-ey">Phase 01</div><div class="mc-ph-name">Offer Engine</div><div class="mc-ph-tag">Red Diamond Offers</div></div>
+        <div class="mc"><div class="mc-st-num">Step 01</div><div class="mc-st-name">$Million Story</div><div class="mc-st-q">Craft the message that makes your ideal client stop and say "that's me" in 60 seconds.</div></div>
+        <div class="mc"><div class="mc-st-num">Step 02</div><div class="mc-st-name">Magic Formula</div><div class="mc-st-q">Build a signature system with a proprietary name that makes you irreplaceable.</div></div>
+        <div class="mc"><div class="mc-st-num">Step 03</div><div class="mc-st-name">7X Red Diamonds</div><div class="mc-st-q">Engineer your offer across 7 layers of desirability. 2X, 3X, even 5X your price.</div></div>
+        <div class="mc ph"><div class="mc-ph-ey">Phase 02</div><div class="mc-ph-name">Money Engine</div><div class="mc-ph-tag">Money Magnet Events</div></div>
+        <div class="mc"><div class="mc-st-num">Step 04</div><div class="mc-st-name">Sniper Close</div><div class="mc-st-q">Deploy the closing sequence that lets your room close themselves. No pressure needed.</div></div>
+        <div class="mc"><div class="mc-st-num">Step 05</div><div class="mc-st-name">Cash Flow Engine</div><div class="mc-st-q">Self-liquidate your ad spend before the event starts. Go live already in profit.</div></div>
+        <div class="mc"><div class="mc-st-num">Step 06</div><div class="mc-st-name">Genie X Converter</div><div class="mc-st-q">Automated show-up, follow-up, and nurture. Closes sales while you sleep.</div></div>
+        <div class="mc ph"><div class="mc-ph-ey">Phase 03</div><div class="mc-ph-name">Growth Engine</div><div class="mc-ph-tag">Enchanted Flywheel</div></div>
+        <div class="mc"><div class="mc-st-num">Step 07</div><div class="mc-st-name">Goliath Content</div><div class="mc-st-q">AI-powered flywheel. One input. Dozens of outputs. Content machine never runs dry.</div></div>
+        <div class="mc"><div class="mc-st-num">Step 08</div><div class="mc-st-name">Pixie Dust Social</div><div class="mc-st-q">100X your circle of influence. Right content, right places, right people. Every day.</div></div>
+        <div class="mc"><div class="mc-st-num">Step 09</div><div class="mc-st-name">Dragon Fire Ads</div><div class="mc-st-q">Lean, self-liquidating ad machine. Premium buyers in every event, like clockwork.</div></div>
+      </div>
+    </div>
+    <div class="pbar"><span>The $100K Day Formula™</span><span><span class="cm">●</span> Slide 13 of 33</span></div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════
+       SLIDE 14 — 5.2 STEP 1: $MILLION STORY
+       ═══════════════════════════════════════════════════════ -->
+  <section data-screen-label="14 Step 1 Million Story">
+    <img class="logo" src="./assets/logo-light.png" alt="Coach Launch" />
+    <div class="sp step-card">
+      <div class="sc-left">
+        <div class="sc-phase">Phase 01 · Offer Engine</div>
+        <div class="sc-badge"><span class="sc-num">Step 01</span></div>
+        <div class="sc-name">$Million<br/>Story</div>
+        <p class="sc-sub">Craft a message so magnetic your ideal client feels like you're reading their mind — in 60 seconds or less. Five elements: audience, currency, metric, timeline, obstacles. Once it's locked, you have your foundation.</p>
+      </div>
+      <div class="sc-right"><div class="sc-bignum">01</div></div>
+    </div>
+    <div class="pbar"><span>The $100K Day Formula™</span><span><span class="cm">●</span> Slide 14 of 33</span></div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════
+       SLIDE 15 — 5.3 STEP 2: MAGIC FORMULA
+       ═══════════════════════════════════════════════════════ -->
+  <section data-screen-label="15 Step 2 Magic Formula">
+    <img class="logo" src="./assets/logo-light.png" alt="Coach Launch" />
+    <div class="sp step-card">
+      <div class="sc-left">
+        <div class="sc-phase">Phase 01 · Offer Engine</div>
+        <div class="sc-badge"><span class="sc-num">Step 02</span></div>
+        <div class="sc-name">Magic<br/>Formula</div>
+        <p class="sc-sub">Build a signature formula with a proprietary name that makes you irreplaceable — and every competitor irrelevant. Not by lowering your price. Not by bonus stacking. By building the one thing they can't copy.</p>
+      </div>
+      <div class="sc-right"><div class="sc-bignum">02</div></div>
+    </div>
+    <div class="pbar"><span>The $100K Day Formula™</span><span><span class="cm">●</span> Slide 15 of 33</span></div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════
+       SLIDE 16 — 5.4 STEP 3: 7X RED DIAMONDS
+       ═══════════════════════════════════════════════════════ -->
+  <section data-screen-label="16 Step 3 7X Red Diamonds">
+    <img class="logo" src="./assets/logo-light.png" alt="Coach Launch" />
+    <div class="sp step-card">
+      <div class="sc-left">
+        <div class="sc-phase">Phase 01 · Offer Engine</div>
+        <div class="sc-badge"><span class="sc-num">Step 03</span></div>
+        <div class="sc-name">7X Red<br/>Diamonds</div>
+        <p class="sc-sub">Engineer your offer across 7 layers of desirability — so the only logical answer from your room is yes. This is what lets you 2X, 3X, even 5X your price without impostor syndrome. When the offer is built right, price resistance disappears completely.</p>
+      </div>
+      <div class="sc-right"><div class="sc-bignum">03</div></div>
+    </div>
+    <div class="pbar"><span>The $100K Day Formula™</span><span><span class="cm">●</span> Slide 16 of 33</span></div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════
+       SLIDE 17 — 5.5 STEP 4: THE SNIPER CLOSE
+       ═══════════════════════════════════════════════════════ -->
+  <section data-screen-label="17 Step 4 Sniper Close">
+    <img class="logo" src="./assets/logo-light.png" alt="Coach Launch" />
+    <div class="sp step-card">
+      <div class="sc-left">
+        <div class="sc-phase">Phase 02 · Money Engine</div>
+        <div class="sc-badge"><span class="sc-num">Step 04</span></div>
+        <div class="sc-name">The Sniper<br/>Close</div>
+        <p class="sc-sub">Deploy a closing sequence so precisely engineered your audience closes themselves — no pressure, no awkward silence, no objection handling required. The close isn't something you do to your audience. When it's built right, they do it to themselves.</p>
+      </div>
+      <div class="sc-right"><div class="sc-bignum">04</div></div>
+    </div>
+    <div class="pbar"><span>The $100K Day Formula™</span><span><span class="cm">●</span> Slide 17 of 33</span></div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════
+       SLIDE 18 — 5.6 STEP 5: CASH FLOW ENGINE
+       ═══════════════════════════════════════════════════════ -->
+  <section data-screen-label="18 Step 5 Cash Flow Engine">
+    <img class="logo" src="./assets/logo-light.png" alt="Coach Launch" />
+    <div class="sp step-card">
+      <div class="sc-left">
+        <div class="sc-phase">Phase 02 · Money Engine</div>
+        <div class="sc-badge"><span class="sc-num">Step 05</span></div>
+        <div class="sc-name">Cash Flow<br/>Engine</div>
+        <p class="sc-sub">Turn your event registrations into instant cashflow — collecting revenue before the event starts and self-liquidating your ad spend. Most coaches wait until the event to make money. The Cash Flow Engine makes money from the moment someone registers.</p>
+      </div>
+      <div class="sc-right"><div class="sc-bignum">05</div></div>
+    </div>
+    <div class="pbar"><span>The $100K Day Formula™</span><span><span class="cm">●</span> Slide 18 of 33</span></div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════
+       SLIDE 19 — 5.7 STEP 6: GENIE X CONVERTER
+       ═══════════════════════════════════════════════════════ -->
+  <section data-screen-label="19 Step 6 Genie X Converter">
+    <img class="logo" src="./assets/logo-light.png" alt="Coach Launch" />
+    <div class="sp step-card">
+      <div class="sc-left">
+        <div class="sc-phase">Phase 02 · Money Engine</div>
+        <div class="sc-badge"><span class="sc-num">Step 06</span></div>
+        <div class="sc-name">Genie X<br/>Converter</div>
+        <p class="sc-sub">Deploy a show-up, follow-up, and nurture automation that turns warm leads into paying clients — and closes sales while you sleep. Most coaches lose 40–60% of their revenue in the follow-up. The Genie X Converter closes that gap on autopilot.</p>
+      </div>
+      <div class="sc-right"><div class="sc-bignum">06</div></div>
+    </div>
+    <div class="pbar"><span>The $100K Day Formula™</span><span><span class="cm">●</span> Slide 19 of 33</span></div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════
+       SLIDE 20 — 5.8 STEP 7: GOLIATH CONTENT
+       ═══════════════════════════════════════════════════════ -->
+  <section data-screen-label="20 Step 7 Goliath Content">
+    <img class="logo" src="./assets/logo-light.png" alt="Coach Launch" />
+    <div class="sp step-card">
+      <div class="sc-left">
+        <div class="sc-phase">Phase 03 · Growth Engine</div>
+        <div class="sc-badge"><span class="sc-num">Step 07</span></div>
+        <div class="sc-name">Goliath<br/>Content</div>
+        <p class="sc-sub">An AI-powered content flywheel that produces emails, social posts, scripts, ads, and sales copy at scale — without burning hours on the content hamster wheel. One input. Dozens of outputs. Your content machine never runs dry.</p>
+      </div>
+      <div class="sc-right"><div class="sc-bignum">07</div></div>
+    </div>
+    <div class="pbar"><span>The $100K Day Formula™</span><span><span class="cm">●</span> Slide 20 of 33</span></div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════
+       SLIDE 21 — 5.9 STEP 8: PIXIE DUST SOCIAL
+       ═══════════════════════════════════════════════════════ -->
+  <section data-screen-label="21 Step 8 Pixie Dust Social">
+    <img class="logo" src="./assets/logo-light.png" alt="Coach Launch" />
+    <div class="sp step-card">
+      <div class="sc-left">
+        <div class="sc-phase">Phase 03 · Growth Engine</div>
+        <div class="sc-badge"><span class="sc-num">Step 08</span></div>
+        <div class="sc-name">Pixie Dust<br/>Social</div>
+        <p class="sc-sub">100X your circle of influence, amplify your authority, and grow a hungry audience ready to buy — without posting on social till your thumbs bleed. The right content, in the right places, reaching the right people. Every day.</p>
+      </div>
+      <div class="sc-right"><div class="sc-bignum">08</div></div>
+    </div>
+    <div class="pbar"><span>The $100K Day Formula™</span><span><span class="cm">●</span> Slide 21 of 33</span></div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════
+       SLIDE 22 — 5.10 STEP 9: DRAGON FIRE ADS
+       ═══════════════════════════════════════════════════════ -->
+  <section data-screen-label="22 Step 9 Dragon Fire Ads">
+    <img class="logo" src="./assets/logo-light.png" alt="Coach Launch" />
+    <div class="sp step-card">
+      <div class="sc-left">
+        <div class="sc-phase">Phase 03 · Growth Engine</div>
+        <div class="sc-badge"><span class="sc-num">Step 09</span></div>
+        <div class="sc-name">Dragon Fire<br/>Ads</div>
+        <p class="sc-sub">Build a lean, self-liquidating ad machine that fills every $100K Day masterclass with premium buyers like clockwork — without tech headaches, expensive agencies, or chasing audiences that never buy. Nine steps. Three pillars. One locked-in system.</p>
+      </div>
+      <div class="sc-right"><div class="sc-bignum">09</div></div>
+    </div>
+    <div class="pbar"><span>The $100K Day Formula™</span><span><span class="cm">●</span> Slide 22 of 33</span></div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════
+       SLIDE 23 — 6.1 TRANSITION / THE INSTALL
+       ═══════════════════════════════════════════════════════ -->
+  <section data-screen-label="23 The Accelerator Intro">
+    <img class="logo" src="./assets/logo-light.png" alt="Coach Launch" />
+    <div class="sp chapter">
+      <div class="ch-num">The Install · Block 06</div>
+      <h2>Introducing The<br/><span class="num">$100K Day</span><br/>Accelerator</h2>
+      <p class="ch-sub">Everything you need to close 5–8 high-ticket clients every 28 days from a virtual stage — in one complete system. Without one-on-one selling. Without events that don't convert.</p>
+    </div>
+    <div class="pbar"><span>The $100K Day Formula™</span><span><span class="cm">●</span> Slide 23 of 33</span></div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════
+       SLIDE 24 — 6.2 THE DIFFERENTIATOR
+       ═══════════════════════════════════════════════════════ -->
+  <section data-screen-label="24 The Differentiator">
+    <img class="logo" src="./assets/logo-light.png" alt="Coach Launch" />
+    <div class="sp four-col">
+      <div class="ey">The Differentiator</div>
+      <h2 class="h2" style="margin-top: 24px;">Four delivery components <span class="cr">most programs don't have.</span></h2>
+      <div class="fc-grid">
+        <div class="fcc"><div class="fcc-tag">Live Delivery</div><div class="fcc-title">Live Sprints</div><div class="fcc-body">Fill The Room + Content &amp; System weekly consulting calls. We build your system together in real time — not content you watch alone.</div></div>
+        <div class="fcc"><div class="fcc-tag">AI-Powered</div><div class="fcc-title">AI Tools</div><div class="fcc-body">Proprietary tools built into every engine — MDM, SCRIPT, Enrollment Amplifier, Goliath Content. Never start from a blank page again.</div></div>
+        <div class="fcc"><div class="fcc-tag">Step-by-Step</div><div class="fcc-title">Training SOPs</div><div class="fcc-body">Step-by-step frameworks for all 9 steps of the $100K Day Formula™. You always know exactly what to do next.</div></div>
+        <div class="fcc"><div class="fcc-tag">Community</div><div class="fcc-title">Academy</div><div class="fcc-body">$100K Day Academy — accountability, peer support, and a room full of people building the same thing you are. Not another lonely course.</div></div>
+      </div>
+    </div>
+    <div class="pbar"><span>The $100K Day Formula™</span><span><span class="cm">●</span> Slide 24 of 33</span></div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════
+       SLIDE 25 — 6.3 VALUE STACK
+       ═══════════════════════════════════════════════════════ -->
+  <section data-screen-label="25 Value Stack">
+    <img class="logo" src="./assets/logo-light.png" alt="Coach Launch" />
+    <div class="sp vstack">
+      <div class="ey">What You Get</div>
+      <h2 class="h2" style="margin-top: 20px;">Everything inside the <span class="cr">$100K Day Accelerator.</span></h2>
+      <div class="vs-table">
+        <div class="vsr feat"><div><div class="vsr-name">$100K Day Academy™ — Community + Training SOPs + AI Tools</div><div class="vsr-sub">Your home base. Every framework, SOP, and AI tool in one place.</div></div><div class="vsr-val">Priceless</div></div>
+        <div class="vsr"><div><div class="vsr-name">OFFER Engine™ + AI Tools</div><div class="vsr-sub">$Million Story™, Magic Formula™, 7X Red Diamonds™</div></div><div class="vsr-val">$2,491</div></div>
+        <div class="vsr"><div><div class="vsr-name">MONEY Engine™ + AI Tools</div><div class="vsr-sub">Cash Flow Engine™, Genie X Automation™, Sniper Closer™</div></div><div class="vsr-val">$7,997</div></div>
+        <div class="vsr"><div><div class="vsr-name">GROWTH Engine™ + AI Tools</div><div class="vsr-sub">Goliath Content™, Pixie Dust Social™, Dragon Fire Ads™</div></div><div class="vsr-val">$8,991</div></div>
+        <div class="vsr"><div><div class="vsr-name">4X Rapid Profit Plans™</div><div class="vsr-sub">Your 112-day path from foundations to first $100K day</div></div><div class="vsr-val">$4,997</div></div>
+        <div class="vsr"><div><div class="vsr-name">Fill The Room Sprints™ + Content &amp; System Sprints™</div><div class="vsr-sub">Weekly live consulting — fill your event and build your system</div></div><div class="vsr-val">$7,994</div></div>
+        <div class="vsr"><div><div class="vsr-name">365 Days GoHighLevel Platform</div><div class="vsr-sub">Magnetic Events Engine Snapshot — automations, CRM, funnel</div></div><div class="vsr-val">$3,564</div></div>
+        <div class="vsr"><div><div class="vsr-name">30 Days Dragon Fire Ads Platform</div><div class="vsr-sub">Your AI ads agency without the agency price</div></div><div class="vsr-val">$497</div></div>
+        <div class="vs-total"><div class="vs-tlabel">Total Value</div><div class="vs-tval">$36,028</div></div>
+      </div>
+    </div>
+    <div class="pbar"><span>The $100K Day Formula™</span><span><span class="cm">●</span> Slide 25 of 33</span></div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════
+       SLIDE 26 — 6.4 FAQs
+       ═══════════════════════════════════════════════════════ -->
+  <section data-screen-label="26 FAQs">
+    <img class="logo" src="./assets/logo-light.png" alt="Coach Launch" />
+    <div class="sp faq">
+      <div class="ey">Frequently Asked</div>
+      <h2 class="h2" style="margin-top: 24px;">Before you decide. <span class="cr">Here's what most people ask.</span></h2>
+      <div class="faq-list">
+        <div class="faq-item">
+          <div class="faq-q"><span class="faq-qm">Q</span><span>I've tried courses and programs before and they didn't work — why is this different?</span></div>
+          <div class="faq-a">Because courses give you content. The $100K Day Accelerator gives you content, AI tools, live sprints, and a community — all built around one locked-in system. You've never had a complete roadmap. That's what was missing.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q"><span class="faq-qm">Q</span><span>I can't afford this right now.</span></div>
+          <div class="faq-a">You've already invested in the trial and error. The question isn't whether you can afford to join — it's whether you can afford another 12 months of the same results. $697 per month is less than one lost client.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q"><span class="faq-qm">Q</span><span>What if this doesn't work for me?</span></div>
+          <div class="faq-a">That's exactly what The First 3 Clients Guarantee™ covers. Show up to 10 sprints, follow the system, and don't close your first 3 clients — you pay nothing. Zero. We back the result completely.</div>
+        </div>
+      </div>
+    </div>
+    <div class="pbar"><span>The $100K Day Formula™</span><span><span class="cm">●</span> Slide 26 of 33</span></div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════
+       SLIDE 27 — 6.5 PRICING PHILOSOPHY
+       ═══════════════════════════════════════════════════════ -->
+  <section data-screen-label="27 Pricing Philosophy">
+    <img class="logo" src="./assets/logo-light.png" alt="Coach Launch" />
+    <div class="sp pricing">
+      <div class="ey">The Bold Truth</div>
+      <h2 class="h2" style="margin-top: 24px;">Coaching industry pricing <span class="cr">is stuck in 2015.</span></h2>
+      <div class="pr-compare">
+        <div class="prc old">
+          <div class="prc-ey">Every Other Industry</div>
+          <div class="prc-title">Disrupted by Technology</div>
+          <div class="prc-item">Netflix replaced $99 cable bills → $15/month</div>
+          <div class="prc-item">Airbnb replaced $300/night hotels → $80/night</div>
+          <div class="prc-item">AI replaced $10K/month copywriters → $20/month</div>
+          <div class="prc-item">Flat screens: from $10,000 in 2000 → $150 today</div>
+        </div>
+        <div class="prc-div"></div>
+        <div class="prc nw">
+          <div class="prc-ey">The Coaching Industry</div>
+          <div class="prc-title">Still Stuck in 2015</div>
+          <div class="prc-item">Most masterclass coaches: still charging $15K–$24K/year</div>
+          <div class="prc-item">Most launch programs: still charging $8K–$12K</div>
+          <div class="prc-item">Most course platforms: $3K–$5K for content only</div>
+          <div class="prc-item">No AI tools. No live sprints. Just calls and PDFs.</div>
+        </div>
+      </div>
+      <div class="callout">With modern systems and AI tools, we deliver superior results for <span>a fraction of the price.</span></div>
+    </div>
+    <div class="pbar"><span>The $100K Day Formula™</span><span><span class="cm">●</span> Slide 27 of 33</span></div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════
+       SLIDE 28 — 6.6 PRICE REVEAL (CTA #1)
+       ═══════════════════════════════════════════════════════ -->
+  <section data-screen-label="28 Price Reveal CTA 1">
+    <img class="logo" src="./assets/logo-light.png" alt="Coach Launch" />
+    <div class="sp price-rev">
+      <div class="ey">What You're Getting Today</div>
+      <h2 class="h2" style="margin-top: 20px;">Get everything inside the <span class="cr">$100K Day Accelerator.</span></h2>
+      <div class="pr-inner">
+        <div class="anchor-stack">
+          <div class="anch">$36,028 <span class="anch-lbl">Total Value</span></div>
+          <div class="anch">$9,800/year <span class="anch-lbl">Price after June 1</span></div>
+          <div class="anch">$8,364/year <span class="anch-lbl">What monthly adds up to</span></div>
+          <div style="margin-top: 16px; font-size: 22px; color: var(--light-grey); line-height: 1.55; max-width: 720px;">I spent $420K on self-education and $340K in trial and error figuring this out the expensive way — so you don't have to repeat my mistakes.</div>
+        </div>
+        <div class="final-price">
+          <div class="fp-lbl">Beta Founding Member Price</div>
+          <div class="fp-price">$5,964<span style="font-size: 40px; color: var(--light-grey); font-weight: 500;">/year</span></div>
+          <div class="fp-sub">Only $497/month — save 25% on day one</div>
+          <div class="fp-bonus">Go yearly and unlock 365 Days Dragon Fire Ads Platform — instead of 30 days. A $5,964 AI ads agency replacement, included.</div>
+          <div class="btn-hero">Join Yearly — $5,964/year →</div>
+          <div class="btn-sec">Join Monthly — $697/month</div>
+        </div>
+      </div>
+    </div>
+    <div class="pbar"><span>The $100K Day Formula™</span><span><span class="cm">●</span> Slide 28 of 33</span></div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════
+       SLIDE 29 — 6.7 DOUBLE GUARANTEE
+       ═══════════════════════════════════════════════════════ -->
+  <section data-screen-label="29 Double Guarantee">
+    <img class="logo" src="./assets/logo-light.png" alt="Coach Launch" />
+    <div class="sp guarantee">
+      <div class="g-inner">
+        <h2 class="g-h">100% of the risk<br/><span class="cr">is on me.</span></h2>
+        <div class="g-cards">
+          <div class="gc">
+            <div class="gc-badge">30-Day Money-Back</div>
+            <div class="gc-title">Unconditional Guarantee</div>
+            <div class="gc-text">"Try The $100K Day Accelerator for 30 days. If it's not right for you for any reason — get every penny back. No questions asked. No hoops. No friction."</div>
+          </div>
+          <div class="gc">
+            <div class="gc-badge">The First 3 Clients Guarantee™</div>
+            <div class="gc-title">Results or You Pay Nothing</div>
+            <div class="gc-text">"Show up. Do the work. Close 3 clients. Complete 10 sprints, follow the system, and if you haven't closed your first 3 clients — you pay nothing. Zero. We back the result completely."</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="pbar"><span>The $100K Day Formula™</span><span><span class="cm">●</span> Slide 29 of 33</span></div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════
+       SLIDE 30 — 6.8 BONUS STACK (CTA #2)
+       ═══════════════════════════════════════════════════════ -->
+  <section data-screen-label="30 Bonus Stack CTA 2">
+    <img class="logo" src="./assets/logo-light.png" alt="Coach Launch" />
+    <div class="sp bonus">
+      <div class="ey">But Wait — There's More</div>
+      <h2 class="h2" style="margin-top: 20px;">Plus, when you join today, <span class="cr">you also get...</span></h2>
+      <div class="b-cards">
+        <div class="bc">
+          <div class="bc-lbl">Bonus One</div>
+          <div class="bc-title">Red Diamond Offer Audit™</div>
+          <div class="bc-desc">A step-by-step framework for engineering an offer so irresistible the only logical answer from your room is yes — even if you've been undercharging for years.</div>
+          <div class="bc-val">$997 value</div>
+        </div>
+        <div class="bc">
+          <div class="bc-lbl">Bonus Two</div>
+          <div class="bc-title">Show Up Rate Optimiser™</div>
+          <div class="bc-desc">The exact playbook for turning registered leads into live attendees — closing the gap between a full registration page and a full room of premium buyers ready to buy.</div>
+          <div class="bc-val">$497 value</div>
+        </div>
+      </div>
+      <div class="b-total">Total Bonus Value — <em>$1,494</em> — Yours when you join today.</div>
+      <div class="b-cta">Join Now and Get Both Bonuses →</div>
+    </div>
+    <div class="pbar"><span>The $100K Day Formula™</span><span><span class="cm">●</span> Slide 30 of 33</span></div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════
+       SLIDE 31 — 6.9 WINS MATRIX / FUTURE PACE
+       ═══════════════════════════════════════════════════════ -->
+  <section data-screen-label="31 Wins Matrix Future Pace">
+    <img class="logo" src="./assets/logo-light.png" alt="Coach Launch" />
+    <div class="sp wins">
+      <div class="ey">Your Future</div>
+      <h2 class="h2" style="margin-top: 24px;">Picture this — <span class="cr">112 days from now.</span></h2>
+      <div class="wm-table">
+        <div class="wm-hr"><div class="wmc"></div><div class="wmc">Now</div><div class="wmc">112 Days</div><div class="wmc">Ongoing</div></div>
+        <div class="wm-row"><div class="wmc">Offer</div><div class="wmc">Undercharging, over-delivering, invisible in a crowded market</div><div class="wmc">Irresistible offer built and priced at what it's actually worth</div><div class="wmc">Raising prices with confidence every 6 months</div></div>
+        <div class="wm-row"><div class="wmc">Events</div><div class="wmc">Rooms that don't convert — ad spend that doesn't come back</div><div class="wmc">First $100K day closed. Not planned. Done.</div><div class="wmc">$100K day every 28 days, the system running on autopilot</div></div>
+        <div class="wm-row"><div class="wmc">Audience</div><div class="wmc">Freebie seekers and tyre kickers. Every event starts from scratch.</div><div class="wmc">Premium buyers showing up — ready to close themselves</div><div class="wmc">Flywheel filling the room with the right people on repeat</div></div>
+      </div>
+      <p class="sub" style="margin-top: 24px; text-align: center;">No more one-on-one selling. No more events that don't convert. No more unpredictable months. <span class="cr">That's what The $100K Day Accelerator installs.</span></p>
+    </div>
+    <div class="pbar"><span>The $100K Day Formula™</span><span><span class="cm">●</span> Slide 31 of 33</span></div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════
+       SLIDE 32 — 6.10 FORK IN THE ROAD
+       ═══════════════════════════════════════════════════════ -->
+  <section data-screen-label="32 Fork in the Road">
+    <img class="logo" src="./assets/logo-light.png" alt="Coach Launch" />
+    <div class="sp fork">
+      <div class="ey">The Choice</div>
+      <h2 class="h2" style="margin-top: 24px;">Two paths. <span class="cr">One decision.</span></h2>
+      <div class="fork-inner">
+        <div class="fk fk-old">
+          <div class="fk-ey">Path One</div>
+          <div class="fk-title">Keep Doing What You're Doing</div>
+          <div class="fk-items">
+            <div class="fk-item">Another year grinding through one-on-one selling that doesn't scale</div>
+            <div class="fk-item">Events that don't convert — and ad spend that doesn't come back</div>
+            <div class="fk-item">Watching coaches with a better system close the clients you should have</div>
+            <div class="fk-item">Every month starts from zero. The same unpredictable results.</div>
+          </div>
+        </div>
+        <div class="fk-div"></div>
+        <div class="fk fk-new">
+          <div class="fk-ey">Path Two</div>
+          <div class="fk-title">Install The $100K Day Formula™</div>
+          <div class="fk-items">
+            <div class="fk-item">Build the offer your room can't say no to — in the first 28 days</div>
+            <div class="fk-item">Close your first $100K day — validated in 112 days</div>
+            <div class="fk-item">Run the flywheel that repeats it every 28 days after that</div>
+            <div class="fk-item">Same effort. A completely different system. A completely different result.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="pbar"><span>The $100K Day Formula™</span><span><span class="cm">●</span> Slide 32 of 33</span></div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════
+       SLIDE 33 — 6.11 FINAL CTA + URGENCY STACK (CTA #3)
+       ═══════════════════════════════════════════════════════ -->
+  <section data-screen-label="33 Final CTA Urgency">
+    <img class="logo" src="./assets/logo-light.png" alt="Coach Launch" />
+    <div class="sp final-cta">
+      <div class="fcta-pill">This Is Your Moment</div>
+      <h2 class="fcta-h">Join The $100K Day Accelerator<br/>before <span class="cr">BETA pricing closes.</span></h2>
+      <div class="urgency-row">
+        <div class="urg"><div class="urg-lbl">Founding Spots Left</div><div class="urg-val">15 only</div></div>
+        <div class="urg"><div class="urg-lbl">Beta Pricing Closes</div><div class="urg-val">June 1, 2026</div></div>
+        <div class="urg"><div class="urg-lbl">Price Increases To</div><div class="urg-val">$9,800/year</div></div>
+        <div class="urg"><div class="urg-lbl">You Save Today</div><div class="urg-val">$3,836</div></div>
+      </div>
+      <div class="fcta-btns">
+        <div class="fcta-hero">Join Yearly — $5,964/year · Founding Member →</div>
+        <div class="fcta-sec">Join Monthly — $697/month</div>
+      </div>
+      <div class="fcta-meta">30-Day Money-Back Guarantee · First 3 Clients Guarantee™ · Application Required</div>
+    </div>
+    <div class="pbar"><span>Matthew · Coach Launch</span><span><span class="cm">●</span> coachlaunch.com</span></div>
+  </section>
+
+</deck-stage>
+
+<script type="application/json" id="speaker-notes">
+[
+  "If you're a coach or expert charging $3K+ who wants to run a $100K day masterclass and close 5-8 new clients every 28 days — without one-on-one selling or events that don't convert — you're in the right place. I'm about to walk you through The $100K Day Formula™ — a 3-pillar, 9-step masterclass system. Stick with me for the next 12 minutes and you'll see exactly how it works, what makes it different, and how to get access today.",
+  "Before I show you The $100K Day Formula™, I want to give you a warning. The way coaches sell high-ticket has changed forever. The free strategy call model that worked five years ago doesn't work anymore. The webinar that used to convert at 3% is now lucky to hit 0.5%. The reason most coaches charging $3K+ are still stuck — grinding through call after call, running events that don't convert — isn't because they're not working hard enough. It's because the rules changed and nobody told them. In the next 12 minutes, I'm going to show you exactly what changed, what the new model looks like, and how the coaches getting this right are building $100K days on repeat while everyone else stays stuck. Keep watching.",
+  "Let me show you why coaches and experts charging $3K+ struggle to close 5-8 high-ticket clients every 28 days. There are three specific reasons — and once you see them, you'll realise you've been fighting the wrong battle. Here's what's actually getting in the way.",
+  "Problem one: the Offer Problem. Everyone in your market sounds the same — same promises, same price points, same positioning. So you undercharge, over-deliver, and throw in more bonuses hoping it tips them over the line. It works sometimes. But it leaves you exhausted, underpaid, and invisible.",
+  "Problem two: the Money Problem. The funnel isn't converting before you go live. The close falls flat on the day. And the follow-up disappears after. Most coaches try to fix just the close — and ignore the other two leaks. Until all three are plugged, revenue stays unpredictable.",
+  "Problem three: the Empty Room Problem. You're attracting freebie seekers and tyre kickers — not premium buyers. One event works, the next three don't. You tweak the funnel, rewrite the ads, try a different hook. None of it sticks — because the audience was broken from the start.",
+  "Here's the truth nobody in your newsfeed is telling you. You don't have an offer problem. You don't have a money problem. You don't have an audience problem. You have a system problem. Think about it like this — a surgeon doesn't walk into theatre without a complete diagnosis. An architect doesn't break ground without blueprints. So why are you running events, rewriting offers, and spending on ads without a complete, proven system connecting all three? Every tactic you've tried was real. None of them were the whole picture. The problem isn't effort. The problem is you've never had a complete roadmap. Until now.",
+  "Before I show you The $100K Day Formula™, I need to tell you my story — because I was exactly where you are right now. I had $24.6 million in total revenue and a business most people would kill for. From the outside, it looked like I had it figured out. Inside, I was drowning. I was running VSLs to a calendar, grinding through free sales call after free sales call — repeating the same message to people who ghosted, stalled, or said 'let me think about it.' Burnout wasn't coming. It had already arrived. So I ran an experiment. A small event at a beachfront hotel. Nothing fancy. No big budget. Just me, a room, and a message I'd been refining for years. I genuinely didn't think anyone would show up. 74 registered. 27 walked through the door. I'd spent $1,002 on ads. What happened in that room over the next 2.5 hours changed everything.",
+  "My name is Matthew. I'm The $100K Day Architect. I've closed $317K in 2.5 hours from a $1,002 ad spend. I've personally invested $420K in self-education mastering high-ticket sales and live events. And I've burned through $340K in trial and error so you don't have to repeat my mistakes. I'm telling you this not to brag — but because when I show you The $100K Day Formula™ in a minute, I want you to know it's not theory. Every piece of it was tested in the real world.",
+  "Here are just a few of the coaches using The $100K Day Formula™ right now. Melanie Warner — one event, 10 people, $75K on the day, $144K in upsells after. Vincent Holthouse — $28K closed in 7 weeks, projecting $680K by year end. Guy Bouchard — $25K in 8 weeks, still validating the offer when he closed it. These aren't anomalies. They're what happens when you follow the system. Now let me show you what the system actually is.",
+  "So what happened in that room at the beachfront hotel? What closed $317,000 in 2.5 hours from a $1,002 ad spend? This. The $100K Day Formula™. A 3-pillar, 9-step masterclass system that takes coaches and experts charging $3K+ from invisible and undercharging — to closing 5-8 new clients every 28 days from a virtual stage. Three pillars. Nine steps. One locked-in sequence. In the next few minutes I'm going to walk you through every step. Watch this.",
+  "Here's why this matters. The $100K Day Formula™ is the only system that solves all three at the same time. An offer your room can't say no to. Revenue flowing before the event starts, on the day, and after. And a flywheel that fills the room with the right people — consistently, on repeat. No more patching tactics together. No more unpredictable months. One system, all three problems solved. Let me show you exactly how it works, step by step.",
+  "Here's the full picture. The $100K Day Formula™ is 9 steps organized into 3 pillars: the Offer Engine, the Money Engine, and the Growth Engine. Each step builds on the last. Each one delivers one tangible win. And every one comes with a proven framework so you're never guessing what to do next. Let me walk you through each step quickly — and you'll see exactly why this works when nothing else has. Step 1...",
+  "Step 1 is the $Million Story. This is where you craft the one-line message that makes your ideal client stop and say 'that's me' — in 60 seconds or less. You lock in all five elements: audience, currency, metric, timeline, and obstacles. Once that's done, you have your foundation. Step 2...",
+  "Step 2 is the Magic Formula. This is where you build a signature system with a proprietary name that makes you irreplaceable and every competitor irrelevant. Not by lowering your price. Not by bonus stacking. By building the one thing they can't copy — a formula that only you own. Step 3...",
+  "Step 3 is 7X Red Diamonds. This is where you engineer your offer across 7 layers of desirability — so the only logical answer from your room is yes. This is what lets you 2X, 3X, even 5X your price without impostor syndrome. When the offer is built right, price resistance disappears completely. Step 4...",
+  "Step 4 is the Sniper Close. This is where you deploy a closing sequence so precisely engineered your audience closes themselves — no pressure, no awkward silence, no objection handling required. The close isn't something you do to your audience. When it's built right, they do it to themselves. Step 5...",
+  "Step 5 is the Cash Flow Engine. This is where you turn event registrations into instant cashflow — collecting revenue before the event starts and self-liquidating your ad spend. Most coaches wait until the event to make money. The Cash Flow Engine makes money from the moment someone registers. Step 6...",
+  "Step 6 is the Genie X Converter. This is your automated show-up, follow-up, and nurture sequence — turning warm leads into paying clients while you sleep. Most coaches lose 40-60% of their revenue in the follow-up. The Genie X Converter closes that gap on autopilot, around the clock. Step 7...",
+  "Step 7 is Goliath Content. This is your AI-powered content flywheel — producing emails, social posts, scripts, ads, and sales copy at scale without burning hours on the content hamster wheel. One input. Dozens of outputs. Your audience stays warm, your authority compounds, and your content machine never runs dry. Step 8...",
+  "Step 8 is Pixie Dust Social. This is where you 100X your circle of influence, amplify your authority, and grow a hungry audience ready to buy — without posting on social till your thumbs bleed. The right content, in the right places, reaching the right people. Every day. Step 9...",
+  "Step 9 is Dragon Fire Ads. This is your lean, self-liquidating ad machine — filling every $100K Day masterclass with premium buyers like clockwork, without tech headaches, expensive agencies, or chasing audiences that never buy. And that's the complete $100K Day Formula™. Nine steps. Three pillars. One locked-in system. Let me show you how to get it.",
+  "If this is something you'd find helpful — if this is a system you want to install in your business — let me show you what it looks like to work with me. It's called The $100K Day Accelerator. It's specifically designed to help coaches and experts charging $3K+ close 5-8 new clients every 28 days from a virtual stage — without one-on-one selling or events that don't convert. Here's exactly how it works.",
+  "Here's what makes the $100K Day Accelerator structurally different from every other coaching program you've tried. Four things most programs don't have. Live Sprints — weekly consulting calls where we build your system together in real time. AI Tools — proprietary tools built into every engine so you're never starting from a blank page. Training SOPs — step-by-step frameworks for all 9 steps so you always know exactly what to do next. And the $100K Day Academy community — accountability, peer support, and a room full of people building the same thing you are. Most programs give you content and call it done. This is content, tools, sprints, and community. Here's everything you get.",
+  "Here's everything you get when you join The $100K Day Accelerator. The $100K Day Academy community, every training SOP, and every AI tool — priceless. The complete Offer Engine with AI tools — $2,491. The complete Money Engine with AI tools — $7,997. The complete Growth Engine with AI tools — $8,991. Your 4X Rapid Profit Plans — the 112-day path to your first $100K day — $4,997. Fill The Room Sprints plus Content and System Sprints — weekly live consulting — $7,994. A full 365 days on the GoHighLevel platform with the Magnetic Events Engine Snapshot — $3,564. And 30 days of Dragon Fire Ads — your AI ads agency without the agency price — $497. That's a total value of $36,028. But you're not going to pay anywhere near that. Stick with me — I'll show you why in a moment.",
+  "Let me answer the questions you're probably already asking. 'I've tried programs before and they didn't work' — because those programs gave you content and left you to figure out the rest. This is content, tools, sprints, and community — all connected. 'I can't afford it' — you've already paid for the trial and error. $697 a month is less than one lost client. 'What if it doesn't work for me?' — that's exactly what The First 3 Clients Guarantee™ is for. Show up, follow the system, don't close 3 clients — you pay nothing. Zero.",
+  "Here's the bold truth nobody in the coaching industry wants to say out loud. Coaching pricing is stuck in 2015. Every other industry has been disrupted by technology. Flat screens went from $10,000 to $150. Netflix replaced cable. AI replaced $10K-a-month copywriters with $20-a-month software. But coaches? Coaches still charge $15,000, $20,000, even $24,000 a year — for the same content they were teaching a decade ago. No AI tools. No live sprints. No real system. Just calls and content. The $100K Day Accelerator uses modern systems and AI tools to deliver a better outcome for a fraction of the price. Here's what you actually pay.",
+  "You're not paying $36,028 — the total value of everything inside. You're not paying $9,800 — what this costs after June 1. You're not even paying $8,364 — what the monthly plan adds up to over a year. Today, as a BETA founding member, you can get everything inside The $100K Day Accelerator for just $5,964 for the full year. That's only $497 a month — and you save 25% on day one. And if you go yearly — instead of 30 days of Dragon Fire Ads, you get a full 365 days. That's a $5,964 AI ads agency replacement, included. Click now and you're inside in 5 minutes. But hold on — I'm about to make this even easier.",
+  "I'm going to take 100% of the risk off your shoulders and put it on mine. Two guarantees. One — try The $100K Day Accelerator for 30 days. If it's not right for you for any reason, get every penny back. No questions. No hoops. No friction. Two — The First 3 Clients Guarantee™. Show up. Do the work. Close 3 clients. Complete 10 sprints, follow the system, and if you haven't closed your first 3 clients — you pay nothing. Zero. I can offer that because the system works. The only variable is implementation — and if you're implementing, we'll be right there with you until it does.",
+  "When you join today you also get two bonuses — and these are specific to the two biggest problems I see in this room. Bonus one — the Red Diamond Offer Audit™. A step-by-step framework for engineering an offer so irresistible the only logical answer from your room is yes. Even if you've been undercharging for years. $997 value. Bonus two — the Show Up Rate Optimiser™. The exact playbook for turning registered leads into live attendees. Because a full registration page that doesn't show up is just as painful as an empty room. $497 value. That's $1,494 in bonuses — yours when you join today. Click below to lock them in.",
+  "Here's what I want you to picture. 112 days from now. Your offer is built and priced at what it's actually worth — and your room doesn't flinch at the number. Your first $100K day is done. Not planned. Done. And the system that produced it is running — filling the room every 28 days with premium buyers who show up ready to close themselves. No more one-on-one selling. No more events that don't convert. No more unpredictable months. That's what the $100K Day Accelerator installs. In 112 days. With a guarantee on the result. The only question left is which path you're on.",
+  "You're at a fork in the road. Two paths. Path one — keep doing what you're doing. Another year grinding through one-on-one selling that doesn't scale. Events that don't convert. Ad spend that doesn't come back. And watching coaches with a better system close the clients you should have had. Path two — install The $100K Day Formula™. Build the offer your room can't say no to. Close your first $100K day in 112 days. And run the flywheel that repeats it every 28 days after that. Same effort. Completely different system. Completely different result. The decision is yours — and the button is below.",
+  "Here's where we are. Everything inside The $100K Day Accelerator — $36,028 in total value. Two bonuses worth $1,494. The First 3 Clients Guarantee™ — you pay nothing if you don't close 3 clients. BETA founding member pricing is $5,964 for the full year — only $497 a month, save 25%. Go yearly and you also unlock 365 days of Dragon Fire Ads instead of 30 — a $5,964 AI ads agency replacement, included. But this closes June 1. In 17 days, the price goes to $9,800. That's $3,836 more — for the exact same system. And there are only 15 founding member spots. When they're gone, they're gone. Two buttons below. Yearly is the smart move — lock in BETA, get the full Dragon Fire Ads year, and save $3,836 before June 1. Click now. I'll see you inside."
+]
+</script>
+
+<script src="./slides/deck-stage.js"></script>
+</body>
+</html>
